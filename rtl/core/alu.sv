@@ -18,8 +18,8 @@ always_comb begin
     and_w = operand_a & operand_b;
     or_w = operand_a | operand_b;
     xor_w = operand_a ^ operand_b;
-    sll_w = operand_a << operand_b;
-    srl_w = operand_a >> operand_b;
+    sll_w = operand_a << shamt;
+    srl_w = operand_a >> shamt;
     sra_w = $signed(operand_a) >>> shamt;
     slt_w = ($signed(operand_a) < $signed(operand_b)) ? 1 : 0;
     sltu_w = (operand_a < operand_b) ? 1 : 0;
