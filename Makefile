@@ -1,6 +1,7 @@
 TB    ?= tb_sync_fifo
 TOP   ?= sync_fifo_ptr
 SIM   ?= verilator
+WAVE  ?= modelsim
 FLIST := rtl/rtl.f
 BUILD := build
 SCHEM_SRC ?= $(shell cat $(FLIST))
@@ -9,7 +10,7 @@ TB_FILE := tb/unit/$(TB).sv
 drc:
 	verilator --lint-only -Wall -Wno-MULTITOP -f $(FLIST)
 
-ifeq ($(SIM),verilator)             
+ifeq ($(SIM),verilator)
 build: drc
 	mkdir -p $(BUILD)
 	@echo "Building $(TB) with Verilator (log: $(BUILD)/build.log) ..."
@@ -22,7 +23,7 @@ build: drc
 
 run: build
 	cd $(BUILD) && ./obj_dir/sim | tee sim.log
-else                                
+else
 build: drc
 	mkdir -p $(BUILD)
 	iverilog -g2012 -s $(TB) -o $(BUILD)/sim.out -f $(FLIST) $(TB_FILE)
@@ -32,7 +33,12 @@ run: build
 endif
 
 wave:
+ifeq ($(WAVE),gtkwave)
 	gtkwave $(BUILD)/dump.vcd &
+else
+	vcd2wlf $(BUILD)/dump.vcd $(BUILD)/dump.wlf
+	vsim -gui -view $(BUILD)/dump.wlf -do "add wave -r /*" &
+endif
 
 schem:
 	mkdir -p $(BUILD)

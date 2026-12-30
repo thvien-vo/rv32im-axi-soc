@@ -79,6 +79,8 @@ logic [3:0]   r_sel;
 logic [W-1:0] r_a, r_b;
 
 initial begin
+    $dumpfile("dump.vcd");
+    $dumpvars(0, tb_alu);
     // ---------------- Directed corner cases ----------------
     // F1: ADD, including unsigned overflow (wrap-around)
     check(ALU_ADD,  32'h0000_0005, 32'h0000_0003, 32'h0000_0008, "ROW 0: add 5 + 3");
