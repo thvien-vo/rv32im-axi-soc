@@ -67,6 +67,8 @@ task automatic wait_rd(input int n);
 endtask
 
 initial begin
+    $dumpfile("dump.vcd");
+    $dumpvars(0, tb_alu);
     wr_en = 1'b0;
     rd_en = 1'b0;
     wr_data = '0;
